@@ -1,0 +1,395 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primario: #fff;
+    --fondo: #ffebf2; 
+    --fondo-sobre: #ffe3ed; 
+    --solapa-sobre: #ffccd5; 
+    --cuerpo-sobre: #ffc1d1; 
+    --sombra: rgba(0, 0, 0, 0.2);
+    --texto: #003049; 
+    --corazon: #ff477e; 
+}
+
+body {
+    background: var(--fondo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+}
+
+h1 {
+    font-family: "Marck Script", serif;
+    text-align: center;
+    font-size: 60px;
+    color: #444;
+    margin-bottom: 200px; /* distancia desde h1 hasta el contenedor */
+    
+}
+
+h1, .subtitulo {
+    font-family: "Marck Script", serif;
+    text-align: center;
+    color: #444;
+    font-weight: 700; /* iguala el grosor del h1 */
+}
+
+.subtitulo {
+    font-size: 60px;
+    margin-top: -200px;
+}
+
+/* Contenedor de carta y foto */
+.contenedor {
+    display: flex;
+    flex-direction: row; /* lado a lado */
+    gap: 30px;           /* separación horizontal entre carta y foto */
+    align-items: flex-start;
+}
+
+/* Marco independiente para la foto */
+.marco-foto {
+    width: 380px;
+    height: 500px;        /* altura del marco */
+    border: 6px solid #ff7aa2;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    margin-top: 130px;    /* DISTANCIA desde arriba (separación del h1) */
+    margin-bottom: 30px; /* DISTANCIA desde abajo */
+    flex-shrink: 0;      /* no se achica al reducir ancho */
+}
+
+.marco-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    /* mantiene proporción sin deformar */
+}
+
+/* Carta animada */
+.envoltura-sobre {
+    width: 450px;
+    height: 350px;
+    position: relative;
+    background-color: #ffe3ed;
+    box-shadow: 0 0 40px rgba(0,0,0,0.2);
+    border-radius: 15px;
+    
+    
+    /* DISTANCIA desde el h1 */
+    margin-top: 300px;   /* aumenta este valor para bajarla más */
+    margin-bottom: 200px;/* distancia abajo si quieres */
+}
+
+.sobre {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    border-top: 180px solid var(--solapa-sobre);
+    border-right: 200px solid transparent;
+    border-left: 200px solid transparent;
+    transform-origin: top;
+    transition: all 0.5s ease-in-out 0.7s;
+    border-radius: 10px;
+}
+
+.solapa-derecha {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    background-color: var(--cuerpo-sobre);
+    border-radius: 10px;
+}
+
+.solapa-izquierda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    background-color: var(--cuerpo-sobre);
+    border-radius: 10px;
+}
+
+.carta {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primario);
+    text-align: center;
+    box-shadow: 0 0 5px var(--sombra);
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform .5s ease-in-out;
+}
+
+.contenido {
+    font-family: "Gill Sans", Calibri, sans-serif;
+    color: var(--texto);
+    text-align: left;
+    font-size: 12px;
+    border: 3px dotted var(--texto);
+    padding: 10px;
+    height: 100%;
+    line-height: 14px;
+    cursor: pointer;
+    overflow-y: scroll;
+}
+
+.corazon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background-color: var(--corazon);
+    transform: translate(-50%,0) rotate(45deg);
+    transition: transform 0.5s ease-in-out 1s;
+    z-index: 999;
+    cursor: pointer;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: var(--corazon);
+    border-radius: 100%;
+}
+
+.corazon:before {
+    top: -15px;
+}
+
+.corazon:after {
+    right: 15px;
+}
+
+
+
+/*Animaciones abiertas*/
+.abierto .sobre::before { transform: rotateX(180deg); z-index:0; }
+.abierto .corazon { transform: rotate(90deg); transition-delay:0.4s; }
+.carta.mostrar-carta { transform: translateY(-290px); }
+.carta.cerrando-carta { transform: translateY(-290px); }
+.carta.abierta { z-index: 10000; }
+.envoltura-sobre.desactivar-sobre .sobre::before { pointer-events:none; }
+
+/*Responsive */
+@media screen and (max-width:800px){
+    .contenedor{ flex-direction: column; align-items: center; }
+    .marco-foto{ width: 250px; height: 350px; }
+    .envoltura-sobre{ width: 300px; height: 250px; }
+    .sobre::before{ border-top:150px solid var(--solapa-sobre); border-left: 150px solid transparent; border-right:150px solid transparent; }
+}
+
+/* Responsive solo en celular */
+@media screen and (max-width: 800px) {
+    .contenedor {
+        flex-direction: row;           
+        justify-content: center;       
+        align-items: flex-start;       
+        gap: 8px;                     
+    }
+
+    /* Marco de foto un poco más pequeño */
+    .marco-foto {
+        width: 160px;   
+        height: 220px;  
+        margin-top: 50px;  
+    }
+
+    /* Carta animada un poco más pequeña */
+    .envoltura-sobre {
+        width: 200px;   
+        height: 160px;  
+        margin-top: 100px;  
+    }
+
+    /* Ajuste de solapa de la carta */
+    .sobre::before {
+        border-top: 90px solid var(--solapa-sobre);
+        border-left: 90px solid transparent;
+        border-right: 90px solid transparent;
+    }
+
+    /* Texto dentro de la carta */
+    .contenido {
+        font-size: 9px;   
+        line-height: 11px; 
+    }
+
+    /* Título y subtítulo más pequeños */
+    h1, .subtitulo {
+        font-size: 35px;   
+    }
+}
+/* Contenedor del botón y la flecha */
+.musica-contenedor {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  text-align: center;
+}
+
+/* Botón de música */
+#btnMusica {
+  padding: 12px 24px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+#btnMusica:hover {
+  transform: scale(1.05);
+}
+
+/* Flecha que late como un corazón */
+.flecha {
+  font-size: 28px;
+  color: #ff4d6d;
+  margin-top: 8px;
+  animation: latido 1s infinite;
+}
+
+@keyframes latido {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* Contenedor del botón y la flecha */
+.musica-contenedor {
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  text-align: center;
+}
+
+/* Botón de música */
+#btnMusica {
+  padding: 12px 24px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+#btnMusica:hover {
+  transform: scale(1.05);
+}
+
+/* Flecha que late como un corazón */
+.flecha {
+  font-size: 28px;
+  color: #ff4d6d;
+  margin-top: 8px;
+  animation: latido 1s infinite;
+}
+
+/* Luces flotantes */
+.luces {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* no bloquea clics */
+  overflow: hidden;
+  z-index: 0; /* detrás de todo */
+}
+
+.luz {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, rgba(255,200,150,0.8) 20%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: flotar 8s linear infinite;
+}
+
+@keyframes flotar {
+  0% {
+    transform: translateY(-50px) scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100dvh) scale(1); /* CAMBIADO: de 110vh a 100dvh */
+    opacity: 0;
+  }
+}
+
+@keyframes latido {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  
+}
+.mensajes-finales {
+  text-align: center;   
+  margin-top: -80px;   /* 🔼 súbelo bastante en PC */
+}
+
+.mensajes-finales .mensaje {
+  font-family: "Marck Script", serif;
+  font-weight: 700;
+  font-size: 60px; 
+  color: #444;
+  margin: 5px 0;       
+  line-height: 1.2;    
+  word-wrap: break-word; 
+}
+
+/* Ajuste especial para móviles */
+@media screen and (max-width: 800px) {
+  h1, .subtitulo, .mensajes-finales .mensaje {
+    font-size: 25px;   /* más chico en celular */
+  }
+
+  .mensajes-finales {
+    margin-top: -100px;  /* 🔼 aún más arriba en celulares */
+  }
+}
+

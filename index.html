@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Esme</title>
+</head>
+<body>
+  <div class="luces"></div>   <!-- 🔥 luces flotantes -->
+  <h1>¡Para la Reyna!</h1>
+<p class="subtitulo">Esmeralda Garrido</p>
+    <div class="contenedor">
+        <!-- Marco vertical para foto al lado de la carta -->
+        <div class="marco-foto">
+            <img src="Img/Esme.png" alt="Foto especial">
+        </div>
+
+        <!-- Carta animada -->
+        <div class="envoltura-sobre">
+            <div class="sobre">
+                <div class="carta">
+                    <div class="contenido">
+            
+                        <p>
+                            <div style="text-align: center; font-family: sans-serif; line-height: 1.6;">
+
+  <strong>Te dejo esta notita para recordarte que:</strong><br><br>
+
+  Me pareció un detalle muy bonito que aparecieras en mi vida.<br>
+  No olvides que aquí tienes a alguien que te quiere mucho,<br>
+  que te adora y piensa que eres lo mejor.<br><br>
+
+  Sigue adelante como siempre lo has hecho y no te detengas.<br>
+  La vida te pondrá dificultades y malos ratos,<br>
+  pero solo son pruebas para hacerte aún más fuerte de lo que ya eres.<br><br>
+
+  Persigue tus sueños, sé que lograrás todo lo que te propongas.<br>
+  Desde que te conocí, has sido una gran motivación.<br>
+  Gracias por existir.<br><br>
+
+  Y recuerda: aquí estaré para apoyarte, siempre.
+
+</div>
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="corazon"></div>
+            <div class="solapa-derecha"></div>
+            <div class="solapa-izquierda"></div>
+        </div>
+    </div>
+<!-- Botón para reproducir música -->
+<div class="musica-contenedor">
+  <button id="btnMusica">🎶 Reproducir música</button>
+  <div class="flecha">⬆</div>
+</div>
+
+<!-- Audio -->
+<audio id="musica" src="Music/Bruno Mars - Just The Way You Are.mp3" preload="auto" loop></audio>
+
+    <!-- Scripts -->
+    <script src="script_v1.js"></script>
+    <script src="script_v2.js"></script>
+</body>
+</html>
+<script>
+document.getElementById("btnMusica").addEventListener("click", function() {
+  const musica = document.getElementById("musica");
+  musica.play();
+});
+</script>
+
+</div> <!-- cierre de .contenedor -->
+
+    <!-- Textos debajo -->
+    <div class="mensajes-finales">
+        <p class="mensaje">Espero que te guste el detalle</p>
+        <p class="mensaje">Con Cariño Uziel Arcos ✨🌹</p>
+    </div>
